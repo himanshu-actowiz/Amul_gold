@@ -3,15 +3,18 @@ from lxml import html
 from utils import read_htmlFile, load_xpaths
 from db_config import create_table, insert_into_db
 
+#html file path
 base_path = r"C:\Users\hemanshu.marwadi\Desktop\Himanshu Marwadi\x-path\Amul-Gold\Amul_gold.html"
+#xpath_json file path
 xpath_file = r"C:\Users\hemanshu.marwadi\Desktop\Himanshu Marwadi\x-path\Amul-Gold\xpaths.json"
 
 TABLE_NAME = "amul_gold_products"
 
-
+#extrat html file data
 def parsel_data(html_file, xpaths):
-    tree = html.fromstring(html_file)
+    tree = html.fromstring(html_file) #convert a string
 
+    #clean data
     script_text = tree.xpath(xpaths['brand_name_xpath'])
     script_text = script_text[0].strip()
 
@@ -19,7 +22,8 @@ def parsel_data(html_file, xpaths):
     products = data[0]
 
     amul_milk = {}
-
+    
+    #parsel data
     amul_milk['brand'] = products.get('brand', {}).get('name')
     amul_milk['name'] = products.get('name')
     amul_milk['description'] = products.get('description')
@@ -40,6 +44,7 @@ def parsel_data(html_file, xpaths):
     return amul_milk
 
 
+#main fun
 def main():
     create_table(table_name=TABLE_NAME)
     raw = read_htmlFile(base_path)
